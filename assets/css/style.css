@@ -402,42 +402,80 @@ section:not(header):not(#footer):not(#contact)::before {
   background: var(--dark);
 }
 
-.social-links {
+#contact .contact-card {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: left;
+}
+#contact .contact-card .terminal-card-body p {
+  margin-bottom: 0.4rem;
+}
+
+#contact .chip-row {
   display: flex;
-  justify-content: center;
-  gap: 1.2rem;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.4rem 0 1.4rem;
+}
+#contact .chip-row-tight {
+  margin-bottom: 0.6rem;
 }
 
-.social-btn:hover {
-  color: var(--neon);
-}
-
-#contact a {
-  display: inline-block;
-  text-decoration: none;
-  font-size: 3rem;
-  padding: 0 0.4rem 0 0.4rem;
-  transition: color 0.15s ease-out, transform 0.15s ease-out;
-}
-#contact a:hover {
-  color: var(--neon);
-  transform: scale(1.1);
-}
-#contact #email-btn-group button:focus {
-  box-shadow: none;
-}
-#contact #email {
-  pointer-events: none;
-  font-weight: bold;
-  color: var(--neon);
-  max-width: fit-content;
-  text-align: center;
-  transition: color 0.15s ease-out, background-color 0.15s ease-out;
-  font-size: 0.9rem;
-  background: var(--dark-surface);
-  border-color: var(--dark-border);
+#contact .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.85rem;
   font-family: 'Fira Code', monospace;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--dark-surface);
+  border: 1px solid var(--dark-border);
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
+#contact .chip i {
+  font-size: 1.1rem;
+  color: var(--neon-dim);
+  transition: color 0.15s;
+}
+#contact .chip:hover,
+#contact .chip:focus-visible {
+  color: var(--neon);
+  border-color: var(--neon-dim);
+  box-shadow: 0 0 12px rgba(0, 255, 65, 0.15);
+  transform: translateY(-1px);
+  outline: none;
+}
+#contact .chip:hover i,
+#contact .chip:focus-visible i {
+  color: var(--neon);
+}
+
+#contact .email-line {
+  margin: 0.2rem 0 0.9rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--neon);
+  text-shadow: 0 0 10px var(--neon-glow);
+  word-break: break-all;
+}
+
+#contact .status-line {
+  min-height: 1.5em;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+#contact .status-line.ok {
+  color: var(--neon-dim);
+}
+#contact .status-line.err {
+  color: var(--red);
+}
+
 #contact #pgp-key {
   display: none;
 }
@@ -571,9 +609,5 @@ header .container {
 
 header #name {
     font-size: 5rem;
-  }
-
-  #contact #email {
-    font-size: 1rem;
   }
 }

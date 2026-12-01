@@ -42,70 +42,47 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // contact section (not present on every page, e.g. 404)
-  if (document.getElementById('email')) {
-    // copy email to clipboard
-    document.getElementById('email').value = uncryptMailto(
-      'dohnv1eholfCjpdlo1frp'
-    );
-    const copyEmailToClipboardElem = document.querySelector(
-      '#copy-email-to-clipboard'
-    );
-    const copyEmailToClipboardTooltipObj = bootstrap.Tooltip.getOrCreateInstance(
-      copyEmailToClipboardElem
-    );
-    copyEmailToClipboardElem.addEventListener('hidden.bs.tooltip', () => {
-      copyEmailToClipboardTooltipObj.setContent({
-        '.tooltip-inner': 'Copy email to clipboard',
+  const emailElem = document.getElementById('email');
+  if (emailElem) {
+    emailElem.textContent = uncryptMailto('dohnv1eholfCjpdlo1frp');
+
+    // terminal-style status line under the buttons
+    const statusElem = document.getElementById('contact-status');
+    let statusTimer = null;
+    const showStatus = (text, ok) => {
+      statusElem.textContent = '> ' + text;
+      statusElem.classList.toggle('ok', ok);
+      statusElem.classList.toggle('err', !ok);
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => {
+        statusElem.textContent = '';
+      }, 3000);
+    };
+    const copyOnClick = (buttonId, getText, okMsg, errMsg) => {
+      document.getElementById(buttonId).addEventListener('click', () => {
+        navigator.clipboard.writeText(getText()).then(
+          () => showStatus(okMsg, true),
+          () => showStatus(errMsg, false)
+        );
       });
-    });
-    copyEmailToClipboardElem.addEventListener('click', () => {
-      navigator.clipboard.writeText(uncryptMailto('dohnv1eholfCjpdlo1frp')).then(
-        () => {
-          copyEmailToClipboardTooltipObj.setContent({
-            '.tooltip-inner': 'Copied!',
-          });
-        },
-        () => {
-          copyEmailToClipboardTooltipObj.setContent({
-            '.tooltip-inner': 'Email could not be copied! :(',
-          });
-        }
-      );
-    });
-    copyEmailToClipboardElem.addEventListener('mouseleave', () => {
-      copyEmailToClipboardElem.blur();
-    });
+    };
+
+    // copy email to clipboard
+    copyOnClick(
+      'copy-email-to-clipboard',
+      () => uncryptMailto('dohnv1eholfCjpdlo1frp'),
+      'email copied to clipboard \u2713',
+      'email could not be copied :('
+    );
 
     // copy PGP key to clipboard
-    const copyPgpKeyToClipboardElem = document.querySelector(
-      '#copy-pgp-key-to-clipboard'
+    const pgpKeyElem = document.getElementById('pgp-key');
+    copyOnClick(
+      'copy-pgp-key-to-clipboard',
+      () => pgpKeyElem.textContent.trim() + '\n',
+      'pgp key copied to clipboard \u2713',
+      'pgp key could not be copied :('
     );
-    const copyPgpKeyToClipboardTooltipObj = bootstrap.Tooltip.getOrCreateInstance(
-      copyPgpKeyToClipboardElem
-    );
-    copyPgpKeyToClipboardElem.addEventListener('hidden.bs.tooltip', () => {
-      copyPgpKeyToClipboardTooltipObj.setContent({
-        '.tooltip-inner': 'Copy PGP key to clipboard',
-      });
-    });
-    const pgpKeyElem = document.querySelector('#pgp-key');
-    copyPgpKeyToClipboardElem.addEventListener('click', () => {
-      navigator.clipboard.writeText(pgpKeyElem.textContent.trim() + '\n').then(
-        () => {
-          copyPgpKeyToClipboardTooltipObj.setContent({
-            '.tooltip-inner': 'Copied!',
-          });
-        },
-        () => {
-          copyPgpKeyToClipboardTooltipObj.setContent({
-            '.tooltip-inner': 'PGP key could not be copied! :(',
-          });
-        }
-      );
-    });
-    copyPgpKeyToClipboardElem.addEventListener('mouseleave', () => {
-      copyPgpKeyToClipboardElem.blur();
-    });
   }
 
   // footer year
