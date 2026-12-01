@@ -41,69 +41,78 @@ document.addEventListener('DOMContentLoaded', () => {
     revealObserver.observe(el);
   });
 
-  // copy email to clipboard
-  document.getElementById('email').value = uncryptMailto(
-    'dohnv1eholfCjpdlo1frp'
-  );
-  const copyEmailToClipboardElem = document.querySelector(
-    '#copy-email-to-clipboard'
-  );
-  const copyEmailToClipboardTooltipObj = bootstrap.Tooltip.getOrCreateInstance(
-    copyEmailToClipboardElem
-  );
-  copyEmailToClipboardElem.addEventListener('hidden.bs.tooltip', () => {
-    copyEmailToClipboardTooltipObj.setContent({
-      '.tooltip-inner': 'Copy email to clipboard',
-    });
-  });
-  copyEmailToClipboardElem.addEventListener('click', () => {
-    navigator.clipboard.writeText(uncryptMailto('dohnv1eholfCjpdlo1frp')).then(
-      () => {
-        copyEmailToClipboardTooltipObj.setContent({
-          '.tooltip-inner': 'Copied!',
-        });
-      },
-      () => {
-        copyEmailToClipboardTooltipObj.setContent({
-          '.tooltip-inner': 'Email could not be copied! :(',
-        });
-      }
+  // contact section (not present on every page, e.g. 404)
+  if (document.getElementById('email')) {
+    // copy email to clipboard
+    document.getElementById('email').value = uncryptMailto(
+      'dohnv1eholfCjpdlo1frp'
     );
-  });
-  copyEmailToClipboardElem.addEventListener('mouseleave', () => {
-    copyEmailToClipboardElem.blur();
-  });
+    const copyEmailToClipboardElem = document.querySelector(
+      '#copy-email-to-clipboard'
+    );
+    const copyEmailToClipboardTooltipObj = bootstrap.Tooltip.getOrCreateInstance(
+      copyEmailToClipboardElem
+    );
+    copyEmailToClipboardElem.addEventListener('hidden.bs.tooltip', () => {
+      copyEmailToClipboardTooltipObj.setContent({
+        '.tooltip-inner': 'Copy email to clipboard',
+      });
+    });
+    copyEmailToClipboardElem.addEventListener('click', () => {
+      navigator.clipboard.writeText(uncryptMailto('dohnv1eholfCjpdlo1frp')).then(
+        () => {
+          copyEmailToClipboardTooltipObj.setContent({
+            '.tooltip-inner': 'Copied!',
+          });
+        },
+        () => {
+          copyEmailToClipboardTooltipObj.setContent({
+            '.tooltip-inner': 'Email could not be copied! :(',
+          });
+        }
+      );
+    });
+    copyEmailToClipboardElem.addEventListener('mouseleave', () => {
+      copyEmailToClipboardElem.blur();
+    });
 
-  // copy PGP key to clipboard
-  const copyPgpKeyToClipboardElem = document.querySelector(
-    '#copy-pgp-key-to-clipboard'
-  );
-  const copyPgpKeyToClipboardTooltipObj = bootstrap.Tooltip.getOrCreateInstance(
-    copyPgpKeyToClipboardElem
-  );
-  copyPgpKeyToClipboardElem.addEventListener('hidden.bs.tooltip', () => {
-    copyPgpKeyToClipboardTooltipObj.setContent({
-      '.tooltip-inner': 'Copy PGP key to clipboard',
-    });
-  });
-  const pgpKeyElem = document.querySelector('#pgp-key');
-  copyPgpKeyToClipboardElem.addEventListener('click', () => {
-    navigator.clipboard.writeText(pgpKeyElem.innerHTML).then(
-      () => {
-        copyPgpKeyToClipboardTooltipObj.setContent({
-          '.tooltip-inner': 'Copied!',
-        });
-      },
-      () => {
-        copyPgpKeyToClipboardTooltipObj.setContent({
-          '.tooltip-inner': 'PGP key could not be copied! :(',
-        });
-      }
+    // copy PGP key to clipboard
+    const copyPgpKeyToClipboardElem = document.querySelector(
+      '#copy-pgp-key-to-clipboard'
     );
-  });
-  copyPgpKeyToClipboardElem.addEventListener('mouseleave', () => {
-    copyPgpKeyToClipboardElem.blur();
-  });
+    const copyPgpKeyToClipboardTooltipObj = bootstrap.Tooltip.getOrCreateInstance(
+      copyPgpKeyToClipboardElem
+    );
+    copyPgpKeyToClipboardElem.addEventListener('hidden.bs.tooltip', () => {
+      copyPgpKeyToClipboardTooltipObj.setContent({
+        '.tooltip-inner': 'Copy PGP key to clipboard',
+      });
+    });
+    const pgpKeyElem = document.querySelector('#pgp-key');
+    copyPgpKeyToClipboardElem.addEventListener('click', () => {
+      navigator.clipboard.writeText(pgpKeyElem.innerHTML).then(
+        () => {
+          copyPgpKeyToClipboardTooltipObj.setContent({
+            '.tooltip-inner': 'Copied!',
+          });
+        },
+        () => {
+          copyPgpKeyToClipboardTooltipObj.setContent({
+            '.tooltip-inner': 'PGP key could not be copied! :(',
+          });
+        }
+      );
+    });
+    copyPgpKeyToClipboardElem.addEventListener('mouseleave', () => {
+      copyPgpKeyToClipboardElem.blur();
+    });
+  }
+
+  // footer year
+  const currentYearElem = document.getElementById('current-year');
+  if (currentYearElem) {
+    currentYearElem.textContent = new Date().getFullYear();
+  }
 
   // auto-close menu on select
   document.querySelectorAll('nav a.nav-link').forEach((navLink) => {

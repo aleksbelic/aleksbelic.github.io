@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" class="h-100">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Aleksandar Belic Aleksanchez website" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>Aleksandar Belic Aleksanchez</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+    crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css" />
+  <link rel="stylesheet" href="/assets/css/style.css" />
+  <script src="/assets/js/shrinkNavbar.js" defer></script>
+  <script src="/assets/js/glitch-text.js" defer></script>
+  <script src="/assets/js/likes-dislikes.js" defer></script>
+  <script src="/assets/js/random-hash.js" defer></script>
+  <script src="/assets/js/email-encrypt.js" defer></script>
+  <script src="/assets/js/bug.js" defer></script>
+  <script src="/assets/js/ready.js" defer></script>
+</head>
+
+<body class="d-flex flex-column h-100" data-bs-spy="scroll" data-bs-target="#navbar" data-bs-root-margin="0px 0px -40%"
+  data-bs-smooth-scroll="true" tabindex="0">
+  <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+    <div class="container-fluid">
+      <span class="navbar-brand"></span>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="#about">about</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#portfolio">portfolio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">contact</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <main class="flex-shrink-0">
+    <header>
+      <div class="container">
+        <div class="row">
+          <div>
+            <div class="terminal-prompt">
+              <span class="neon-text">$</span> whoami
+            </div>
+            <p id="name">Aleksandar Belic</p>
+            <div id="code-divider">
+              <span></span>
+              <i class="bi bi-code-slash" style="font-size: 2.5rem;"></i>
+              <span></span>
+            </div>
+            <p id="skills">Software Development Engineer in Test</p>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section id="about">
+      <div class="container">
+
+        <h1 class="text-center reveal">// about</h1>
+
+        <div class="row">
+
+          <div class="col-md-6 reveal">
+            <div class="terminal-card">
+              <div class="terminal-card-header">
+                <span class="terminal-dot red"></span>
+                <span class="terminal-dot yellow"></span>
+                <span class="terminal-dot green"></span>
+                <span class="terminal-card-title">about.sh</span>
+              </div>
+              <div class="terminal-card-body">
+                <p><span class="neon-text">$</span> whoami</p>
+                <p>
+                  <strong>Aleksandar Belic Aleksanchez</strong><br>
+                   &check; <span class="highlight-green">dev</span><br>
+                   &check; <span class="highlight-green">QA automation</span><br>
+                   &check; <span class="highlight-green">open-source advocate</span>
+                </p>
+                <br>
+                <p><span class="neon-text">$</span> cat skills.log</p>
+                <p>Started with <i>Pascal</i> & <i>C64</i> - love on 1st compile. Now mostly <span class="highlight-green">JS/TS</span>, <span class="highlight-green">Python</span>, and squeezing life out of AI models.</p>
+                <br>
+                <p><span class="neon-text">$</span> cat status.log</p>
+                <p>Always learning. Always shipping. Check the <a href="#portfolio" class="highlight-green">portfolio</a>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="terminal-card reveal">
+              <div class="terminal-card-header">
+                <span class="terminal-dot red"></span>
+                <span class="terminal-dot yellow"></span>
+                <span class="terminal-dot green"></span>
+                <span class="terminal-card-title">git diff likes_dislikes.conf</span>
+              </div>
+              <div class="terminal-card-body">
+                <div id="likes-dislikes-diff"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+    <section id="portfolio">
+      <div class="container">
+
+        <h1 class="text-center reveal">// portfolio</h1>
+
+        <div class="git-graph">
+          <div class="git-graph-line"></div>
+
+          <div class="git-commit reveal">
+            <div class="commit-dot commit-dot-head"></div>
+            <div class="commit-content">
+              <div class="commit-meta">
+                <span class="commit-hash" data-hash></span>
+                <span class="commit-tag">(HEAD)</span>
+                <span class="commit-date">present</span>
+              </div>
+              <div class="commit-msg">current focus</div>
+              <div class="commit-body">
+                * <span class="highlight-blue">AI</span> & <span class="highlight-blue">ML</span> (<i>LLMs, agentic programming, visual-testing</i>)<br>
+                * web app test automation (<i>Playwright</i>)<br>
+                * embedded systems testing (<i>pytest, Robot</i>)
+              </div>
+            </div>
+          </div>
+
+          <div class="git-commit reveal">
+            <div class="commit-dot"></div>
+            <div class="commit-content">
+              <div class="commit-meta">
+                <span class="commit-hash" data-hash></span>
+                <span class="commit-date">2023</span>
+              </div>
+              <div class="commit-msg">mobile & desktop E2E test automation</div>
+              <div class="commit-body">
+                * <span class="highlight-blue">test automation</span> for:<br>
+                <span class="commit-sub">* native mobile (<i>WDIO, Appium, UiAutomator2, emulator management</i>)</span>
+                <span class="commit-sub">* .NET (<i>C#, FlaUI</i>)</span>
+                * CI/CD pipelines (<i>GitLab</i>)<br>
+                * REST API testing (<i>Postman, Newman, Bruno</i>)
+              </div>
+            </div>
+          </div>
+
+          <div class="git-commit reveal">
+            <div class="commit-dot"></div>
+            <div class="commit-content">
+              <div class="commit-meta">
+                <span class="commit-hash" data-hash></span>
+                <span class="commit-date">2019</span>
+              </div>
+              <div class="commit-msg">ISTQB</div>
+              <div class="commit-body">
+                * <span class="highlight-blue">ISTQB</span>-certified by GTB (<i>German Testing Board</i>)
+              </div>
+            </div>
+          </div>
+
+          <div class="git-commit reveal">
+            <div class="commit-dot"></div>
+            <div class="commit-content">
+              <div class="commit-meta">
+                <span class="commit-hash" data-hash></span>
+                <span class="commit-date">2017</span>
+              </div>
+              <div class="commit-msg">test automation</div>
+              <div class="commit-body">
+                * <span class="highlight-blue">test automation</span> projects (<i>Daimler, Commerzbank</i>)<br>
+                * QF-Test, Groovy, XPath, Jython<br>
+                * 1st <span class="highlight-blue">Android</span> app for Google Play<br>
+                * Java/Kotlin<br>
+                * Docker<br>
+                * browser extensions for <i>Chrome</i><br>
+                * JS injection (<i>Greasemonkey, Tampermonkey</i>)
+              </div>
+            </div>
+          </div>
+
+          <div class="git-commit reveal">
+            <div class="commit-dot"></div>
+            <div class="commit-content">
+              <div class="commit-meta">
+                <span class="commit-hash" data-hash></span>
+                <span class="commit-date">2016</span>
+              </div>
+              <div class="commit-msg">js/ts & python</div>
+              <div class="commit-body">
+                * <del>AngularJS</del> / Angular2 (climax of JS framework wars)<br>
+                * MVVM<br>
+                * bootstrapping, grunting & gulping<br>
+                * pip & virtualenv
+              </div>
+            </div>
+          </div>
+
+          <div class="git-commit reveal">
+            <div class="commit-dot"></div>
+            <div class="commit-content">
+              <div class="commit-meta">
+                <span class="commit-hash" data-hash></span>
+                <span class="commit-date">2015</span>
+              </div>
+              <div class="commit-msg">full-stack php</div>
+              <div class="commit-body">
+                * <span class="highlight-blue">PHP</span>(<i>Laravel, Yii2, Symfony</i>)<br>
+                * MVC<br>
+                * DB management<br>
+                * unit testing<br>
+                * VCS (<i>Git, SVN</i>)<br>
+                * CI/CD pipelines (<i>Jenkins</i>)<br>
+                * #!/bin/bash scripting<br>
+                * dependency management<br>
+                * server maintenance (<i>Apache2, SSH, Certbot etc.</i>)<br>
+                * 1st GitHub contributions &amp; open-source projects
+              </div>
+            </div>
+          </div>
+
+          <div class="git-commit reveal">
+            <div class="commit-dot"></div>
+            <div class="commit-content">
+              <div class="commit-meta">
+                <span class="commit-hash" data-hash></span>
+                <span class="commit-date">2014</span>
+              </div>
+              <div class="commit-msg">education</div>
+              <div class="commit-body">
+                <span class="highlight-blue">BSc Computer Science</span> &mdash;
+                <i>"So it begins..."</i> ( ಠ.ಠ)⸸
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+    <section id="contact">
+      <div class="container text-center">
+
+        <h1 class="reveal">// contact</h1>
+
+        <p class="mt-3 mb-4 reveal" style="color:var(--text-muted);">[ social ]</p>
+        <div class="social-links reveal">
+          <a href="https://github.com/aleksbelic" target="_blank" title="GitHub" class="social-btn">
+            <i class="bi bi-github"></i>
+          </a>
+          <a href="https://stackoverflow.com/users/2362305/aleksandar-belic" target="_blank" title="Stack Overflow" class="social-btn">
+            <i class="bi bi-stack-overflow"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/aleksbelic" target="_blank" title="LinkedIn" class="social-btn">
+            <i class="bi bi-linkedin"></i>
+          </a>
+        </div>
+
+        <p class="mt-4 mb-3 reveal" style="color:var(--text-muted);"><i>or</i></p>
+        <p class="reveal" style="color:var(--text-muted);">feel free to drop me an email at</p>
+
+        <div id="email-btn-group" class="input-group d-flex justify-content-center mb-5 reveal">
+
+          <input type="email" id="email" class="form-control">
+          <button class="btn btn-outline-secondary" type="button" id="send-email" data-bs-toggle="tooltip"
+            data-bs-title="Send email" data-bs-placement="bottom"
+            onclick="linkToUncryptMailto('pdlowr=dohnv1eholfCjpdlo1frp');" aria-label="Send email">
+            <i class="bi bi-envelope-heart fs-4"></i>
+          </button>
+          <button class="btn btn-outline-secondary" type="button" id="copy-email-to-clipboard" data-bs-toggle="tooltip"
+            data-bs-title="Copy email to clipboard" data-bs-placement="bottom" aria-label="Copy email to clipboard">
+            <i class="bi bi-files fs-4"></i>
+          </button>
+          <button class="btn btn-outline-secondary" type="button" id="copy-pgp-key-to-clipboard" data-bs-toggle="tooltip"
+            data-bs-title="Copy PGP key to clipboard" data-bs-placement="bottom" aria-label="Copy PGP key to clipboard">
+            <i class="bi bi-key fs-4"></i>
+          </button>
+
+        </div>
+
+      </div>
+
+      <pre id="pgp-key">
+        -----BEGIN PGP PUBLIC KEY BLOCK-----
+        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
+        rxZo7Q==
+        =VWqg
+        -----END PGP PUBLIC KEY BLOCK-----
+      </pre>
+
+
+    </section>
+  </main>
+  <section id="footer" class="mt-auto">
+    <footer>
+      <div class="container text-center pt-1 pb-2">
+        <div class="row justify-content-center">
+          <div class="text-nowrap" style="color:var(--text-muted);">
+            <span class="neon-text">$</span> echo "&copy; Aleksandar Belic Aleksanchez <span id="current-year">2026</span>"
+          </div>
+          <br>
+          <span style="color:var(--text-muted);">
+            <i>// no cookies here -- just pure HTML &amp; good vibes</i>
+          </span>
+        </div>
+      </div>
+    </footer>
+
+  </section>
+</body>
+
+</html>
