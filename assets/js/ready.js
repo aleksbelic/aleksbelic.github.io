@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const pgpKeyElem = document.querySelector('#pgp-key');
     copyPgpKeyToClipboardElem.addEventListener('click', () => {
-      navigator.clipboard.writeText(pgpKeyElem.innerHTML).then(
+      navigator.clipboard.writeText(pgpKeyElem.textContent.trim() + '\n').then(
         () => {
           copyPgpKeyToClipboardTooltipObj.setContent({
             '.tooltip-inner': 'Copied!',
